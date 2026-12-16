@@ -78,7 +78,16 @@ export function Footer(props: FooterProps) {
             © {year} {siteConfig.name}, CIO. All rights reserved to desertwhales.tech.
           </p>
           <p class="zk-footer-credit">
-            <span>Swiss Monochrome — Designed with</span>
+            <span>Swiss Monochrome — Built with</span>
+            <a
+              href="https://zaakiy-js-home.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="zk-credit-link"
+            >
+              ZaakiyJS
+            </a>
+            <span>· Designed with</span>
             <span class="zk-heart-pulse" aria-label="love">
               <HeartIcon size={13} />
             </span>
