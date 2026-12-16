@@ -1,95 +1,78 @@
-import React from "react";
-import Link from "next/link";
-import { BrainCircuit, Bot, Cpu, ShieldCheck, ArrowUpRight } from "lucide-react";
-import { Locale } from "@/types/content";
-import { Dictionary } from "@/i18n/dictionaries";
-import { pillars } from "@/content/pillars";
-import { Container } from "../ui/Container";
-import { SectionHeader } from "../ui/SectionHeader";
-import { MotionWrapper } from "../ui/MotionWrapper";
+import type { Locale } from "../../types/content";
+import type { Dictionary } from "../../i18n/dictionaries";
+import { pillars } from "../../content/pillars";
+import { bindSafeHref, handleClientLinkClick } from "../../lib/router";
+import { ArrowUpRightIcon, PillarIcon } from "../ui/Icons";
 
-interface PillarsProps {
+export interface PillarsProps {
   locale: Locale;
   dict: Dictionary;
 }
 
-const iconMap = {
-  BrainCircuit,
-  Bot,
-  Cpu,
-  ShieldCheck,
-};
+export function Pillars(props: PillarsProps) {
+  const items = pillars.map((pillar, idx) => ({
+    id: pillar.id,
+    slug: pillar.slug,
+    iconName: pillar.iconName,
+    indexLabel: `0${idx + 1}`,
+    title: pillar.title[props.locale],
+    summary: pillar.summary[props.locale],
+    href: `/${props.locale}/pillars/${pillar.slug}`,
+    caps: pillar.capabilities[props.locale].map((text, cIdx) => ({
+      key: `${pillar.id}-c-${cIdx}`,
+      text,
+    })),
+  }));
 
-export function Pillars({ locale, dict }: PillarsProps) {
   return (
-    <section id="pillars" className="pt-6 sm:pt-10 lg:pt-14 pb-16 sm:pb-24 lg:py-32 border-b border-border-subtle bg-surface">
-      <Container>
-        <SectionHeader
-          eyebrow={dict.pillars.eyebrow}
-          heading={dict.pillars.heading}
-          subheading={dict.pillars.subheading}
-        />
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 lg:gap-8">
-          {pillars.map((pillar, idx) => {
-            const Icon = iconMap[pillar.iconName];
-            return (
-              <MotionWrapper key={pillar.id} delay={0.1 * idx}>
-                <div className="group h-full flex flex-col p-6 sm:p-8 lg:p-10 rounded-xl glass-card-spatial bg-surface-raised/90">
-                  {/* Icon, Heading in between, & Index */}
-                  <div className="flex items-center justify-between gap-4 mb-6">
-                    <div className="w-12 h-12 rounded-lg bg-surface border border-border-subtle flex items-center justify-center text-ink shrink-0 group-hover:scale-105 transition-transform">
-                      <Icon className="w-6 h-6" strokeWidth={1.75} aria-hidden="true" />
-                    </div>
-
-                    <h3 className="flex-1 text-xl sm:text-2xl font-serif text-ink leading-snug group-hover:translate-x-0.5 transition-transform">
-                      {pillar.title[locale]}
-                    </h3>
-
-                    <span className="font-mono text-xs text-ink-muted/60 tracking-widest shrink-0">
-                      0{idx + 1}
-                    </span>
-                  </div>
-
-                  {/* Summary */}
-                  <p className="text-sm sm:text-base text-ink-muted leading-relaxed mb-8 flex-1">
-                    {pillar.summary[locale]}
-                  </p>
-
-                  {/* Capabilities List */}
-                  <div className="pt-6 border-t border-border-subtle/80">
-                    <span className="block text-xs font-mono uppercase tracking-wider text-ink font-semibold mb-3">
-                      {dict.nav.pillars}
-                    </span>
-                    <ul className="space-y-2">
-                      {pillar.capabilities[locale].map((cap, cIdx) => (
-                        <li
-                          key={cIdx}
-                          className="flex items-start gap-2.5 text-xs sm:text-sm text-ink-muted"
-                        >
-                          <span className="w-1 h-1 rounded-full bg-ink mt-2 shrink-0" aria-hidden="true" />
-                          <span>{cap}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  {/* Read More / Explore Specification */}
-                  <div className="mt-6 pt-4 border-t border-border-subtle/40 flex items-center justify-between">
-                    <Link
-                      href={`/${locale}/pillars/${pillar.slug}`}
-                      className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-ink hover:text-ink-muted transition-colors group/btn"
-                    >
-                      <span>{dict.pillars.readMore}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" strokeWidth={1.75} aria-hidden="true" />
-                    </Link>
-                  </div>
-                </div>
-              </MotionWrapper>
-            );
-          })}
+    <section id="pillars" class="zk-section zk-section-surface zk-section-cv">
+      <div class="zk-container">
+        <div class="zk-section-header" data-reveal="true">
+          <span class="zk-eyebrow">{props.dict.pillars.eyebrow}</span>
+          <h2 class="zk-section-title">{props.dict.pillars.heading}</h2>
+          <p class="zk-section-sub">{props.dict.pillars.subheading}</p>
         </div>
-      </Container>
+
+        <div class="zk-grid-2">
+          {items.map((item) => (
+            <div key={item.id} class="zk-card glass-card-spatial" data-reveal="true">
+              <div class="zk-card-top">
+                <div class="zk-icon-box">
+                  <PillarIcon getName={() => item.iconName} size={22} />
+                </div>
+                <h3 class="zk-card-title">{item.title}</h3>
+                <span class="zk-card-index">{item.indexLabel}</span>
+              </div>
+
+              <p class="zk-card-body">{item.summary}</p>
+
+              <div class="zk-card-divider">
+                <span class="zk-cap-heading">{props.dict.nav.pillars}</span>
+                <ul class="zk-cap-list">
+                  {item.caps.map((cap) => (
+                    <li key={cap.key} class="zk-cap-item">
+                      <span class="zk-bullet-dot" aria-hidden="true" />
+                      <span>{cap.text}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="zk-card-footer">
+                <a
+                  href="/"
+                  ref={bindSafeHref(item.href)}
+                  onClick={(e: MouseEvent) => handleClientLinkClick(e, item.href)}
+                  class="zk-inline-link"
+                >
+                  <span>{props.dict.pillars.readMore}</span>
+                  <ArrowUpRightIcon size={14} />
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

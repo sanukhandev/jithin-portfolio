@@ -1,4 +1,4 @@
-import { ApproachStage } from "@/types/content";
+import { ApproachStage } from "../types/content";
 
 export const approachStages: ApproachStage[] = [
   {
@@ -15,9 +15,9 @@ export const approachStages: ApproachStage[] = [
       ar: "تحديد السياق ورسم خرائط نقاط الاختناق",
     },
     description: {
-      en: "Examine core operational flows and domain bottlenecks through systemic diagnostic inquiry. We identify where intelligent automation delivers authentic competitive advantage versus superficial novelty.",
-      it: "Esame dei flussi operativi e dei colli di bottiglia aziendali mediante diagnosi sistemica. Identifichiamo dove l'automazione intelligente offre un reale vantaggio competitivo rispetto a novità superficiali.",
-      ar: "دراسة مسارات العمل الأساسية ونقاط الاختناق التشغيلية عبر تشخيص منهجي متكامل. نحدد بدقة أين يحقق الذكاء الاصطناعي ميزة تنافسية حقيقية بدلاً من الحلول الشكلية.",
+      en: "Look closely at how work actually moves through the company and where teams lose time. The goal is to spot where AI solves a real problem—and skip the ideas that only sound good in a slide deck.",
+      it: "Osservare da vicino come scorre davvero il lavoro in azienda e dove i team perdono tempo. L'obiettivo è individuare dove l'IA risolve un problema reale, lasciando da parte ciò che funziona solo sulle slide.",
+      ar: "النظر عن قرب في كيفية سير العمل فعلياً وأين يضيع وقت الفرق. الهدف هو تمييز المواضع التي يحل فيها الذكاء الاصطناعي مشكلة حقيقية، وتجاوز الأفكار التي تبدو جيدة على الورق فقط.",
     },
     inputs: {
       en: "Workflow telemetry, executive strategy, domain interviews, historical data samples",
@@ -74,9 +74,9 @@ export const approachStages: ApproachStage[] = [
       ar: "اختبار الفرضيات والتحقق من حدود الأمان",
     },
     description: {
-      en: "Build disciplined technical proof-of-concepts against authentic enterprise constraints. We evaluate model behavior, hallucination boundaries, latency, and data sensitivity in isolated sandboxes.",
-      it: "Sviluppo di proof-of-concept mirati a fronte di vincoli aziendali reali. Valutiamo comportamento dei modelli, rischio di allucinazione, latenza e sensibilità dei dati in ambienti isolati.",
-      ar: "بناء نماذج إثبات مفهوم تقنية منضبطة في ظل قيود بيئة العمل الحقيقية. نختبر سلوك النماذج، ودقة الإجابات، وزمن الاستجابة، وحساسية البيانات في بيئات معزولة.",
+      en: "Build focused prototypes against real company constraints—not cherry-picked examples. We test accuracy, hallucinations, speed, and data privacy in a safe sandbox before anything touches live systems.",
+      it: "Costruire prototipi mirati su vincoli reali, non su esempi ideali. Verifichiamo accuratezza, allucinazioni, velocità e riservatezza dei dati in un ambiente isolato prima di toccare i sistemi operativi.",
+      ar: "بناء نماذج تجريبية مركّزة في ظل قيود العمل الحقيقية لا الأمثلة المنتقاة. نختبر الدقة والأخطاء والسرعة وخصوصية البيانات في بيئة آمنة قبل الاقتراب من الأنظمة الفعلية.",
     },
     inputs: {
       en: "Sanitized domain datasets, evaluation rubrics, target latency/cost thresholds",
@@ -133,9 +133,9 @@ export const approachStages: ApproachStage[] = [
       ar: "هندسة النظم وتصميم أطر الحوكمة",
     },
     description: {
-      en: "Architect resilient multi-agent orchestration, human-in-the-loop review queues, and strict telemetry. Systems are specified for auditability, versioned model routing, and graceful degradation.",
-      it: "Progettazione di orchestrazioni multi-agente resilienti, code di revisione con supervisione umana e telemetria avanzata. I sistemi sono strutturati per verificabilità e degradazione controllata.",
-      ar: "تصميم بنية تنسيق متينة للوكلاء متعددي المهام، وقوائم مراجعة بشرية محكمة، ومراقبة شاملة. تُصمم الأنظمة لضمان قابلية التدقيق وتوجيه النماذج والتراجع الآمن.",
+      en: "Design the production system for reliability: clear agent workflows, human review queues, logging, and clean fallbacks when something unexpected happens.",
+      it: "Progettare il sistema per la produzione puntando sull'affidabilità: flussi chiari, code di revisione umana, log completi e percorsi di ripiego puliti in caso di imprevisti.",
+      ar: "تصميم النظام ليعمل بثبات في الإنتاج: مسارات واضحة، وقوائم مراجعة بشرية، وسجلات دقيقة، وخطط بديلة سلسة عند حدوث أي طارئ.",
     },
     inputs: {
       en: "Validation benchmarks, integration topologies, enterprise RBAC/compliance policies",
@@ -192,9 +192,9 @@ export const approachStages: ApproachStage[] = [
       ar: "الإطلاق المؤسسي ومضاعفة الأثر التشغيلي",
     },
     description: {
-      en: "Deploy to mission-critical infrastructure with phased rollout cohorts. We implement automated feedback loops, inference cost optimization, and ongoing drift monitoring to compound institutional value.",
-      it: "Rilascio in infrastrutture mission-critical con distribuzione graduale per gruppi di utenti. Implementiamo feedback loop automatici, ottimizzazione dei costi e monitoraggio continuo della deviazione.",
-      ar: "النشر عبر البنية التحتية الحيوية من خلال مراحل تدريجية مدروسة. نطبق حلقات تغذية راجعة آلية، وترشيد تكاليف التشغيل، ومراقبة مستمرة لانحراف النماذج لتعزيز القيمة المؤسسية.",
+      en: "Roll out gradually to real teams, track inference costs and drift over time, and refine the system with real user feedback so value grows steadily.",
+      it: "Rilasciare gradualmente ai team reali, tenere sotto controllo costi e stabilità nel tempo e migliorare il sistema con il feedback quotidiano degli utenti.",
+      ar: "الإطلاق التدريجي للفرق الفعلية، ومتابعة التكاليف وثبات الأداء بمرور الوقت، وتحسين النظام باستمرار استناداً إلى ملاحظات المستخدمين.",
     },
     inputs: {
       en: "Production environment, enterprise identity systems, rollout schedule, monitoring infrastructure",

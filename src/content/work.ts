@@ -1,4 +1,4 @@
-import { CaseStudy } from "@/types/content";
+import { CaseStudy } from "../types/content";
 
 export const caseStudies: CaseStudy[] = [
   {
@@ -16,14 +16,14 @@ export const caseStudies: CaseStudy[] = [
       ar: "إطار تحديد الأولويات الاستراتيجية للاستثمار في الذكاء الاصطناعي المؤسسي.",
     },
     summary: {
-      en: "A structured methodology and diagnostic model designed to assess, score, and rank potential AI initiatives based on economic impact, organizational feasibility, and risk boundaries.",
-      it: "Una metodologia strutturata e modello diagnostico concepito per valutare, classificare e prioritizzare iniziative IA in base all'impatto economico, fattibilità organizzativa e profili di rischio.",
-      ar: "منهجية مهيكلة ونموذج تشخيصي مصمم لتقييم وترتيب مبادرات الذكاء الاصطناعي المحتملة بناءً على الأثر الاقتصادي، والجاهزية المؤسسية، وحدود المخاطر.",
+      en: "A practical scoring model that helps leadership compare, rank, and choose AI projects based on real business value, data readiness, and risk.",
+      it: "Un modello di valutazione pratico che aiuta la leadership a confrontare, classificare e scegliere i progetti IA in base a valore reale, prontezza dei dati e rischi.",
+      ar: "نموذج تقييم عملي يساعد القيادة على مقارنة مبادرات الذكاء الاصطناعي وترتيبها واختيار الأنسب وفق القيمة الفعلية وجاهزية البيانات والمخاطر.",
     },
     challenge: {
-      en: "Enterprise executives face hundreds of competing AI proposals with speculative ROI estimates, lack of standardized risk assessment, and unclear technology prerequisites.",
-      it: "I leader aziendali affrontano centinaia di proposte IA con stime di ROI speculative, assenza di valutazione del rischio standardizzata e requisiti tecnologici indefiniti.",
-      ar: "يواجه القادة التنفيذيون مئات المقترحات التنافسية للذكاء الاصطناعي مع تقديرات عوائد استثمارية غير مؤكدة، وغياب تقييم موحد للمخاطر، ومتطلبات تقنية غير واضحة.",
+      en: "Leadership teams are flooded with AI pitches built on optimistic ROI guesses, no consistent way to weigh risk, and little clarity on whether the underlying data is even ready.",
+      it: "I team direzionali ricevono decine di proposte IA basate su stime di ROI ottimistiche, senza un criterio condiviso per valutare i rischi né certezza che i dati siano davvero pronti.",
+      ar: "تتلقى القيادات عشرات المقترحات المبنية على توقعات متفائلة للعائد، دون معيار موحد لتقييم المخاطر أو وضوح حول جاهزية البيانات الأساسية.",
     },
     approach: {
       en: "Constructed a multi-dimensional matrix evaluating Strategic Relevance, Data Gravity, Technical Feasibility, and Governance Constraints before capital commitment.",
@@ -77,14 +77,14 @@ export const caseStudies: CaseStudy[] = [
       ar: "معمارية مرجعية لمساعد رقمي مؤسسي موثوق وآمن ومدرك للسياق.",
     },
     summary: {
-      en: "A comprehensive systems architectural blueprint establishing deterministic knowledge retrieval, verifiable citation chains, and strict role-based access control for conversational AI.",
-      it: "Un progetto architetturale completo che stabilisce recupero deterministico della conoscenza, catene di citazione verificabili e rigoroso controllo degli accessi basato sui ruoli per l'IA conversazionale.",
-      ar: "مخطط معماري شامل يؤسس لاسترجاع المعرفة بصورة قطعية، وسلاسل اقتباس قابلة للتحقق، وتحكم صارم في الصلاحيات للذكاء الاصطناعي الحواري.",
+      en: "A reference design for an internal company assistant that cites its sources, respects user permissions, and never leaks private data across teams.",
+      it: "Un'architettura di riferimento per un assistente aziendale interno che cita sempre le fonti, rispetta i permessi utente e protegge i dati riservati tra i reparti.",
+      ar: "تصميم مرجعي لمساعد مؤسسي داخلي يوثّق مصادره دائماً، ويحترم صلاحيات كل مستخدم، ويمنع تسرب البيانات بين الأقسام.",
     },
     challenge: {
-      en: "General-purpose language models hallucinate in proprietary domains, lack awareness of organizational permissions, and expose confidential enterprise intellectual property.",
-      it: "I modelli linguistici generalisti allucinano nei domini proprietari, ignorano i permessi aziendali e rischiano di esporre proprietà intellettuale riservata.",
-      ar: "تميل النماذج اللغوية العامة إلى توليد معلومات غير دقيقة في النطاقات التخصصية، وتفتقر إلى استيعاب صلاحيات المؤسسة، مما يهدد سرية البيانات.",
+      en: "Off-the-shelf language models guess when they don't know internal facts, ignore who is allowed to see what, and can easily expose confidential company material.",
+      it: "I modelli linguistici generici improvvisano quando non conoscono le informazioni interne, ignorano chi può accedere a cosa e rischiano di esporre documenti riservati.",
+      ar: "النماذج اللغوية العامة تخمّن عند غياب المعلومات الداخلية، ولا تراعي صلاحيات الاطلاع، مما يعرض المستندات السرية للانكشاف.",
     },
     approach: {
       en: "Engineered a layered architecture decoupling user intent parsing, multi-vector contextual retrieval, zero-trust permission filters, and supervised synthesis.",
@@ -138,14 +138,14 @@ export const caseStudies: CaseStudy[] = [
       ar: "تنسيق مسارات العمل الموجهة بالأحداث مع ضمان استقرار التنفيذ والإشراف البشري.",
     },
     summary: {
-      en: "A robust systems concept designed to replace brittle point-to-point automation scripts with durable state machines, explicit agent authorization gates, and rollback-capable operations.",
-      it: "Un concetto architetturale robusto concepito per sostituire script fragili con macchine a stati resilienti, autorizzazioni esplicite per gli agenti e operazioni con capacità di rollback.",
-      ar: "مفهوم هندسي متين صُمم لاستبدال البرمجيات النصية الهشة بآلات حالات فائقة المتانة، وبوابات ترخيص صريحة للوكلاء، وعمليات قابلة للتراجع الآمن.",
+      en: "A resilient operations concept that replaces brittle automation scripts with durable workflows, explicit approval checks, and safe rollbacks.",
+      it: "Un modello operativo solido che sostituisce script di automazione fragili con flussi durevoli, controlli di approvazione espliciti e rollback sicuri.",
+      ar: "تصميم تشغيلي متين يستبدل برمجيات الأتمتة الهشة بمسارات عمل مستقرة، وموافقات واضحة، وإمكانية التراجع الآمن عند الحاجة.",
     },
     challenge: {
-      en: "Traditional RPA and ad-hoc automation scripts fail silently when upstream schemas drift, creating reconciliation overhead and untraceable data corruption.",
-      it: "Le automazioni RPA tradizionali falliscono silenziosamente quando gli schemi a monte cambiano, generando costi di riconciliazione e corruzione dei dati difficile da rintracciare.",
-      ar: "تفشل أتمتة العمليات التقليدية والبرمجيات المؤقتة بصمت عند تغير بيانات الأنظمة المرتبطة، مما يتسبب في أعباء تسوية وأخطاء غير قابلة للتتبع.",
+      en: "Traditional RPA and quick glue scripts break silently whenever an upstream field changes, leaving teams to untangle missing records by hand.",
+      it: "L'RPA tradizionale e gli script improvvisati si rompono in silenzio appena cambia un campo a monte, costringendo i team a ricostruire a mano i dati mancanti.",
+      ar: "تتعطل أدوات الأتمتة التقليدية بصمت بمجرد تغيّر أي حقل في الأنظمة المرتبطة، مما يضطر الفرق لتصحيح السجلات يدوياً.",
     },
     approach: {
       en: "Established event-driven durable workflow execution where multi-step autonomous agent tasks are partitioned into observable checkpoints with automatic compensation logic.",

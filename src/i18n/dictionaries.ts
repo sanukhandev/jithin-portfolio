@@ -1,4 +1,4 @@
-import { Locale } from "@/types/content";
+import { Locale } from "../types/content";
 import enMessages from "../../messages/en.json";
 import itMessages from "../../messages/it.json";
 import arMessages from "../../messages/ar.json";

@@ -1,4 +1,4 @@
-import { Pillar } from "@/types/content";
+import { Pillar } from "../types/content";
 
 export const pillars: Pillar[] = [
   {
@@ -10,14 +10,14 @@ export const pillars: Pillar[] = [
       ar: "استراتيجية الذكاء الاصطناعي والتبني",
     },
     summary: {
-      en: "Translating enterprise ambition into prioritized, governable AI initiatives aligned with core economic value.",
-      it: "Tradurre l'ambizione aziendale in iniziative IA prioritarie e governabili, allineate al valore economico fondamentale.",
-      ar: "تحويل الطموح المؤسسي إلى مبادرات ذكاء اصطناعي محددة الأولويات وقابلة للإدارة متوافقة مع القيمة الاقتصادية الجوهرية.",
+      en: "Turning big AI ambitions into a clear, prioritized plan tied to real business results.",
+      it: "Trasformare le ambizioni IA in un piano chiaro e prioritizzato, legato a risultati concreti.",
+      ar: "تحويل طموحات الذكاء الاصطناعي إلى خطة واضحة ومرتبة الأولويات مرتبطة بنتائج عمل ملموسة.",
     },
     description: {
-      en: "Enterprise AI adoption requires decoupling speculative experimentation from measurable value creation. We structure organizational roadmaps that identify high-gravity data assets, establish realistic milestone-gated capital commitments, and prepare cross-functional teams for intelligent systems integration.",
-      it: "L'adozione dell'IA aziendale richiede di separare la sperimentazione speculativa dalla creazione di valore misurabile. Strutturiamo roadmap organizzative che identificano asset di dati strategici, definiscono impegni finanziari vincolati a milestone e preparano team interfunzionali all'integrazione di sistemi intelligenti.",
-      ar: "يتطلب تبني الذكاء الاصطناعي المؤسسي فصل التجارب الاستكشافية غير المجدية عن خلق القيمة الحقيقية. نبني خارطة طريق تحدد أصول البيانات الاستراتيجية، وتؤسس لالتزامات مالية مرحلية منضبطة، وتؤهل فرق العمل متعددة التخصصات لاستيعاب الأنظمة الذكية.",
+      en: "Good AI strategy separates useful work from expensive distractions. We map where your data actually creates value, tie funding to real milestones, and help teams get ready before rolling anything out.",
+      it: "Una buona strategia IA distingue il lavoro utile dalle distrazioni costose. Mappiamo dove i dati generano davvero valore, leghiamo il budget a traguardi concreti e prepariamo i team prima del rilascio.",
+      ar: "الاستراتيجية الجيدة تفصل العمل المثمر عن التجارب المكلفة بلا عائد. نحدد أين تصنع بياناتك قيمة حقيقية، ونربط التمويل بإنجازات ملموسة، ونجهّز الفرق قبل أي إطلاق.",
     },
     framework: {
       en: "Opportunity Qualification Matrix & Economic Feasibility Scorecard",
@@ -75,14 +75,14 @@ export const pillars: Pillar[] = [
       ar: "المنتجات الذكية والأنظمة الوكيلة",
     },
     summary: {
-      en: "Designing grounded, multi-agent systems and cognitive interfaces engineered with human supervision at their core.",
-      it: "Progettazione di sistemi multi-agente e interfacce cognitive basate su contesti verificati e supervisione umana.",
-      ar: "تصميم أنظمة وكيلة متعددة وواجهات إدراكية مدعومة ببيانات دقيقة وإشراف بشري محكم.",
+      en: "Building grounded AI assistants and multi-agent tools with clear human oversight built in.",
+      it: "Costruire assistenti IA e sistemi multi-agente affidabili, con supervisione umana chiara fin dal progetto.",
+      ar: "بناء مساعدين أذكياء وأنظمة وكيلة موثوقة، مع إشراف بشري واضح في صميم التصميم.",
     },
     description: {
-      en: "Autonomous and semi-autonomous agent networks must be architected with deterministic boundaries. We design cognitive architectures where specialized agents collaborate across deterministic state machines, leveraging verifiable grounding layers and real-time supervisor escalation protocols.",
-      it: "Le reti di agenti autonomi e semi-autonomi devono essere strutturate con confini deterministici. Progettiamo architetture cognitive in cui agenti specializzati collaborano mediante macchine a stati verificabili, basi di conoscenza controllate e protocolli di escalation in tempo reale.",
-      ar: "يجب تصميم شبكات الوكلاء المستقلة بحدود قطعية واضحة. نبتكر معمارية إدراكية يتعاون فيها الوكلاء المتخصصون عبر آلات حالات حتمية، معتمدين على طبقات تحقق سياقية وبروتوكولات تصعيد إشرافية فورية.",
+      en: "AI agents only work in production when their limits are clear. We design systems where specialized agents follow predictable workflows, pull answers from verified company knowledge, and hand off edge cases to people immediately.",
+      it: "Gli agenti IA funzionano in produzione solo quando hanno limiti precisi. Progettiamo sistemi in cui agenti specializzati seguono flussi prevedibili, attingono a fonti aziendali verificate e passano subito i casi complessi alle persone.",
+      ar: "لا تنجح الأنظمة الوكيلة في بيئة العمل إلا حين تكون حدودها واضحة. نصمّم أنظمة يعمل فيها الوكلاء ضمن مسارات متوقعة، ويعتمدون على معرفة موثقة، ويحيلون الحالات الحساسة فوراً إلى المختصين.",
     },
     framework: {
       en: "Deterministic Multi-Agent Coordination Protocol & Grounded RAG Topology",
@@ -140,14 +140,14 @@ export const pillars: Pillar[] = [
       ar: "أتمتة العمليات المؤسسية",
     },
     summary: {
-      en: "Connecting mission-critical workflows with durable orchestration, verifiable execution, and low-latency decision layers.",
-      it: "Connessione di flussi di lavoro critici mediante orchestrazione resiliente, esecuzione verificabile e livelli decisionali a bassa latenza.",
-      ar: "ربط مسارات العمل الحيوية بأطر تنسيق متينة وتنفيذ قابل للتحقق وطبقات اتخاذ قرار عالية الكفاءة.",
+      en: "Connecting core business workflows with resilient automation you can inspect, audit, and trust.",
+      it: "Collegare i processi aziendali critici con automazioni solide, verificabili e facili da controllare.",
+      ar: "ربط مسارات العمل الأساسية بأتمتة متينة يسهل فحصها وتدقيقها والاعتماد عليها.",
     },
     description: {
-      en: "Moving beyond superficial scripting, modern enterprise automation integrates event-driven streaming topologies with durable execution engines. Every automated decision is auditable, idempotent, and resilient against transient microservice and LLM API degradations.",
-      it: "Superando il semplice scripting superficiale, l'automazione aziendale moderna integra topologie a eventi e motori di esecuzione durevoli. Ogni decisione automatizzata è verificabile, idempotente e resiliente rispetto a degradazioni di microservizi o API dei modelli linguistici.",
-      ar: "بتجاوز الأتمتة البسيطة، تدمج أتمتة العمليات المؤسسية الحديثة بين بنية تدفق الأحداث ومحركات التنفيذ المستقرة. كل قرار مؤتمت قابل للتدقيق ومستقل بذاته ومحصن ضد الانقطاعات الطارئة في واجهات برمجة النماذج.",
+      en: "Instead of fragile scripts that break quietly, modern automation runs on reliable event-driven workflows. Every automated step is logged, safe to retry, and built to handle API hiccups without corrupting data.",
+      it: "Invece di script fragili che si bloccano in silenzio, l'automazione moderna si basa su flussi a eventi affidabili. Ogni passaggio è tracciato, sicuro da ripetere e pronto a gestire rallentamenti o errori delle API senza corrompere i dati.",
+      ar: "بدلاً من البرمجيات الهشة التي تتعطل بصمت، تعتمد الأتمتة الحديثة على مسارات موثوقة تستجيب للأحداث. كل خطوة مسجّلة، وآمنة عند إعادة المحاولة، ومصممة لتجاوز أعطال الواجهات دون إفساد البيانات.",
     },
     framework: {
       en: "Event-Driven Durable Execution Layer & Idempotent Decision Engine",
@@ -205,14 +205,14 @@ export const pillars: Pillar[] = [
       ar: "الابتكار المسؤول وحوكمة الأنظمة",
     },
     summary: {
-      en: "Embedding safety, deterministic guardrails, algorithmic transparency, and measurable auditability across the AI lifecycle.",
-      it: "Integrazione di sicurezza, guardrail deterministici, trasparenza algoritmica e verificabilità lungo l'intero ciclo di vita dell'IA.",
-      ar: "ترسيخ معايير الأمان وضوابط الحماية المحددة والشفافية وقابلية التدقيق في دورة حياة الذكاء الاصطناعي.",
+      en: "Building safety checks, clear rules, and audit trails directly into every stage of your AI systems.",
+      it: "Integrare controlli di sicurezza, regole chiare e tracciabilità in ogni fase del ciclo di vita dell'IA.",
+      ar: "تضمين ضوابط الأمان والقواعد الواضحة وسجلات التدقيق في كل مرحلة من عمل أنظمة الذكاء الاصطناعي.",
     },
     description: {
-      en: "Effective governance is an architectural enabler rather than an organizational constraint. We formulate deterministic safety guardrails, continuous red-teaming harnesses, and regulatory compliance frameworks fully mapped to the European Union AI Act, Italian privacy mandates, and GCC sovereign AI policies.",
-      it: "Una governance efficace è un fattore abilitante architetturale, non un freno organizzativo. Definiamo guardrail di sicurezza deterministici, banchi di prova per red-teaming continuo e quadri di conformità normativa allineati all'EU AI Act, alla normativa italiana e alle politiche di sovranità del Golfo.",
-      ar: "تعد الحوكمة الرشيدة ممكناً معمارياً أساسياً وليست قيداً تنظيمياً. نصمم ضوابط أمان حتمية، واختبارات حماية استباقية مستمرة، وأطر امتثال تنظيمي متوافقة مع قانون الذكاء الاصطناعي الأوروبي والسياسات الوطنية في دول الخليج.",
+      en: "Good governance helps teams ship faster because everyone knows the rules. We build practical guardrails, ongoing safety tests, and compliance controls mapped to the EU AI Act, Italian privacy rules, and GCC sovereign AI standards.",
+      it: "Una buona governance aiuta i team a procedere più velocemente perché le regole sono chiare fin dall'inizio. Costruiamo limiti pratici, test continui e controlli allineati all'EU AI Act, alla normativa italiana e agli standard del Golfo.",
+      ar: "الحوكمة الجيدة تساعد الفرق على الإنجاز بثقة لأن القواعد واضحة للجميع. نضع ضوابط عملية، واختبارات أمان مستمرة، ومتطلبات امتثال متوافقة مع قانون الذكاء الاصطناعي الأوروبي ولوائح الخصوصية ومعايير دول الخليج.",
     },
     framework: {
       en: "Multi-Jurisdictional AI Governance Shield & Continuous Red-Teaming Harness",

@@ -1,4 +1,4 @@
-import { Locale } from "@/types/content";
+import { Locale } from "../types/content";
 import { DEFAULT_LOCALE, isLocale } from "./config";
 
 /**

@@ -1,4 +1,12 @@
-import { SiteConfig } from "@/types/content";
+import type { SiteConfig } from "../types/content";
+
+function readEnv(key: string): string | undefined {
+  if (typeof process !== "undefined" && process.env && process.env[key]) {
+    return process.env[key];
+  }
+  const metaEnv = (import.meta as unknown as { env?: Record<string, string | undefined> }).env;
+  return metaEnv?.[key];
+}
 
 export const siteConfig: SiteConfig = {
   name: "Jithin K",
@@ -30,14 +38,14 @@ export const siteConfig: SiteConfig = {
     ar: "نصمّم ما يأتي بعد ذلك.",
   },
   heroMission: {
-    en: "Connecting artificial intelligence, strategic design, and organizational ambition to create the next generation of intelligent businesses.",
-    it: "Connettere intelligenza artificiale, visione strategica e ambizione organizzativa per dare forma alla prossima generazione di imprese intelligenti.",
-    ar: "ربط الذكاء الاصطناعي والتصميم الاستراتيجي والطموح المؤسسي لصناعة الجيل القادم من الأعمال الذكية.",
+    en: "Bringing together AI, clear design, and business strategy to build companies that work smarter.",
+    it: "Unire intelligenza artificiale, chiarezza progettuale e strategia per costruire aziende che lavorano meglio.",
+    ar: "نجمع بين الذكاء الاصطناعي والتصميم الواضح واستراتيجية الأعمال لبناء مؤسسات تعمل بذكاء وكفاءة أكبر.",
   },
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+  siteUrl: readEnv("VITE_SITE_URL") || readEnv("SITE_URL") || "https://desertwhales.tech",
   verifiedLinks: {
-    linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || null,
-    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "jithinkjacob@live.it",
+    linkedin: readEnv("VITE_LINKEDIN_URL") || null,
+    email: readEnv("VITE_CONTACT_EMAIL") || "jithinkjacob@live.it",
     github: null,
     phone: "+39 (Direct on request)",
   },

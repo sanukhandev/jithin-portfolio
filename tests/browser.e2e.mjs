@@ -21,9 +21,9 @@ if (!fs.existsSync(SCREENSHOTS_DIR)) {
   fs.mkdirSync(SCREENSHOTS_DIR, { recursive: true });
 }
 
-console.log("Starting Next.js server for e2e tests on port", PORT);
-const server = spawn("npx", ["next", "start", "-p", String(PORT)], {
-  shell: true,
+console.log("Starting ZaakiyJS server for e2e tests on port", PORT);
+const server = spawn(process.execPath, ["server.mjs"], {
+  env: { ...process.env, PORT: String(PORT) },
   stdio: ["ignore", "pipe", "pipe"],
 });
 

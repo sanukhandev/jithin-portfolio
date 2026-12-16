@@ -1,155 +1,147 @@
-"use client";
-
-import React, { useState, useEffect } from "react";
-import Link from "next/link";
-import { Menu, X } from "lucide-react";
-import { Locale } from "@/types/content";
-import { Dictionary } from "@/i18n/dictionaries";
-import { siteConfig } from "@/content/site";
-import { Container } from "../ui/Container";
+import { onMount } from "@zaakiyjs/core";
+import { signal } from "@zaakiyjs/signals";
+import type { Locale } from "../../types/content";
+import type { Dictionary } from "../../i18n/dictionaries";
+import { siteConfig } from "../../content/site";
+import { bindSafeHref, handleClientLinkClick } from "../../lib/router";
 import { ThemeToggle } from "./ThemeToggle";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { CloseIcon, MenuIcon } from "../ui/Icons";
 
-interface HeaderProps {
+export interface HeaderProps {
   locale: Locale;
   dict: Dictionary;
 }
 
-export function Header({ locale, dict }: HeaderProps) {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+export function Header(props: HeaderProps) {
+  const mobileMenuOpen = signal<boolean>(false);
+  const scrolled = signal<boolean>(false);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+  onMount(() => {
+    if (typeof window === "undefined") return;
+    const onScroll = () => {
+      scrolled.value = window.scrollY > 20;
     };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  // Lock body scroll when mobile menu is open
-  useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [mobileMenuOpen]);
-
-  // Handle escape key
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && mobileMenuOpen) {
-        setMobileMenuOpen(false);
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && mobileMenuOpen.value) {
+        mobileMenuOpen.value = false;
+        document.body.style.overflow = "";
       }
     };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [mobileMenuOpen]);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = "";
+    };
+  });
+
+  const toggleMobile = () => {
+    const next = !mobileMenuOpen.value;
+    mobileMenuOpen.value = next;
+    if (typeof document !== "undefined") {
+      document.body.style.overflow = next ? "hidden" : "";
+    }
+  };
+
+  const closeMobile = () => {
+    mobileMenuOpen.value = false;
+    if (typeof document !== "undefined") {
+      document.body.style.overflow = "";
+    }
+  };
 
   const navLinks = [
-    { href: `/${locale}#work`, label: dict.nav.work },
-    { href: `/${locale}#pillars`, label: dict.nav.pillars },
-    { href: `/${locale}#approach`, label: dict.nav.approach },
-    { href: `/${locale}#insights`, label: dict.nav.insights },
-    { href: `/${locale}#about`, label: dict.nav.about },
-    { href: `/${locale}#contact`, label: dict.nav.contact },
+    { href: `/${props.locale}#work`, label: props.dict.nav.work },
+    { href: `/${props.locale}#pillars`, label: props.dict.nav.pillars },
+    { href: `/${props.locale}#approach`, label: props.dict.nav.approach },
+    { href: `/${props.locale}#insights`, label: props.dict.nav.insights },
+    { href: `/${props.locale}#about`, label: props.dict.nav.about },
+    { href: `/${props.locale}#contact`, label: props.dict.nav.contact },
   ];
 
   return (
-    <header
-      className={`fixed top-0 inset-x-0 z-40 transition-all duration-200 ${
-        scrolled
-          ? "bg-surface/85 backdrop-blur-md border-b border-border-subtle py-3.5 shadow-sm"
-          : "bg-surface/50 backdrop-blur-sm py-5"
-      }`}
-    >
-      <Container>
-        <div className="flex items-center justify-between gap-4">
-          {/* Brand Wordmark */}
-          <Link
-            href={`/${locale}`}
-            className="flex items-center gap-3 group focus-visible:outline-2 focus-visible:outline-offset-2 rounded-md"
+    <header class={scrolled.value ? "zk-header zk-header-scrolled" : "zk-header"}>
+      <div class="zk-container">
+        <div class="zk-header-inner">
+          <a
+            href="/"
+            ref={bindSafeHref(`/${props.locale}`)}
+            onClick={(e: MouseEvent) => handleClientLinkClick(e, `/${props.locale}`)}
+            class="zk-brand"
           >
-            <span className="font-serif text-xl sm:text-2xl font-normal tracking-tight text-ink">
-              {siteConfig.name}
-            </span>
-          </Link>
+            <span class="zk-brand-wordmark">{siteConfig.name}</span>
+          </a>
 
-          {/* Desktop Navigation Links */}
-          <nav
-            aria-label="Main Navigation"
-            className="hidden md:flex items-center gap-7 lg:gap-9"
-          >
+          <nav aria-label="Main Navigation" class="zk-nav-desktop">
             {navLinks.map((link) => (
-              <Link
+              <a
                 key={link.href}
-                href={link.href}
-                className="text-xs lg:text-sm font-sans text-ink/80 hover:text-ink transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 rounded"
+                href="/"
+                ref={bindSafeHref(link.href)}
+                onClick={(e: MouseEvent) => handleClientLinkClick(e, link.href)}
+                class="zk-nav-link"
               >
                 {link.label}
-              </Link>
+              </a>
             ))}
           </nav>
 
-          {/* Controls: Theme & Language & Mobile Menu */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div class="zk-header-controls">
             <LanguageSwitcher
-              currentLocale={locale}
-              selectLabel={dict.nav.language}
+              currentLocale={props.locale}
+              selectLabel={props.dict.nav.language}
             />
             <ThemeToggle
-              lightLabel={dict.nav.themeLight}
-              darkLabel={dict.nav.themeDark}
+              lightLabel={props.dict.nav.themeLight}
+              darkLabel={props.dict.nav.themeDark}
             />
-
-            {/* Mobile Menu Button */}
             <button
               type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-expanded={mobileMenuOpen}
-              aria-label={mobileMenuOpen ? dict.nav.close : dict.nav.menu}
-              className="group md:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-border-subtle bg-surface text-ink hover:border-border-strong transition-all focus-visible:outline-2 focus-visible:outline-offset-2"
+              onClick={toggleMobile}
+              aria-expanded={mobileMenuOpen.value ? "true" : "false"}
+              aria-label={mobileMenuOpen.value ? props.dict.nav.close : props.dict.nav.menu}
+              class="zk-icon-btn zk-mobile-only"
             >
-              {mobileMenuOpen ? (
-                <X className="w-5 h-5 transition-transform duration-200 group-hover:rotate-90 group-hover:scale-110" strokeWidth={1.75} aria-hidden="true" />
-              ) : (
-                <Menu className="w-5 h-5 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.75} aria-hidden="true" />
-              )}
+              <span class={mobileMenuOpen.value ? "zk-inline-flex" : "zk-hidden"}>
+                <CloseIcon size={18} />
+              </span>
+              <span class={mobileMenuOpen.value ? "zk-hidden" : "zk-inline-flex"}>
+                <MenuIcon size={18} />
+              </span>
             </button>
           </div>
         </div>
-      </Container>
+      </div>
 
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Mobile Navigation"
-          className="fixed inset-0 top-[60px] z-50 bg-surface/98 backdrop-blur-xl md:hidden flex flex-col p-6 overflow-y-auto border-t border-border-subtle"
-        >
-          <nav className="flex flex-col gap-5 py-6">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-2xl font-serif text-ink hover:opacity-75 transition-opacity py-2 border-b border-border-subtle/40"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
-          <div className="mt-auto pt-6 text-xs text-ink-muted font-mono flex items-center justify-between border-t border-border-subtle">
-            <span>{siteConfig.name}</span>
-            <span>{siteConfig.role[locale]}</span>
-          </div>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Mobile Navigation"
+        class={mobileMenuOpen.value ? "zk-mobile-drawer zk-mobile-drawer-open" : "zk-mobile-drawer"}
+      >
+        <nav class="zk-mobile-nav">
+          {navLinks.map((link) => (
+            <a
+              key={`m-${link.href}`}
+              href="/"
+              ref={bindSafeHref(link.href)}
+              onClick={(e: MouseEvent) => {
+                closeMobile();
+                handleClientLinkClick(e, link.href);
+              }}
+              class="zk-mobile-nav-link"
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+        <div class="zk-mobile-footer">
+          <span>{siteConfig.name}</span>
+          <span>{siteConfig.role[props.locale]}</span>
         </div>
-      )}
+      </div>
     </header>
   );
 }

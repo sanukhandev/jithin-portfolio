@@ -1,62 +1,68 @@
-"use client";
+import { onMount } from "@zaakiyjs/core";
+import { signal } from "@zaakiyjs/signals";
+import { MoonIcon, SunIcon } from "../ui/Icons";
 
-import React, { useEffect, useState } from "react";
-import { Sun, Moon } from "lucide-react";
-
-interface ThemeToggleProps {
+export interface ThemeToggleProps {
   lightLabel: string;
   darkLabel: string;
 }
 
-export function ThemeToggle({ lightLabel, darkLabel }: ThemeToggleProps) {
-  const [theme, setTheme] = useState<"light" | "dark">("light");
-  const [mounted, setMounted] = useState(false);
+export function ThemeToggle(props: ThemeToggleProps) {
+  const theme = signal<"light" | "dark">("light");
 
-  useEffect(() => {
-    setMounted(true);
-    const storedTheme = localStorage.getItem("theme") as "light" | "dark" | null;
-    if (storedTheme) {
-      setTheme(storedTheme);
-      document.documentElement.setAttribute("data-theme", storedTheme);
-    } else if (
+  onMount(() => {
+    if (typeof document === "undefined") return;
+    const current = document.documentElement.getAttribute("data-theme");
+    if (current === "dark" || current === "light") {
+      theme.value = current;
+      return;
+    }
+    try {
+      const stored = localStorage.getItem("theme");
+      if (stored === "dark" || stored === "light") {
+        theme.value = stored;
+        document.documentElement.setAttribute("data-theme", stored);
+        return;
+      }
+    } catch {
+      // ignore storage errors
+    }
+    const prefersDark =
       typeof window !== "undefined" &&
       typeof window.matchMedia === "function" &&
-      window.matchMedia("(prefers-color-scheme: dark)").matches
-    ) {
-      setTheme("dark");
-      document.documentElement.setAttribute("data-theme", "dark");
-    } else {
-      setTheme("light");
-      document.documentElement.setAttribute("data-theme", "light");
-    }
-  }, []);
+      window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const initial = prefersDark ? "dark" : "light";
+    theme.value = initial;
+    document.documentElement.setAttribute("data-theme", initial);
+  });
 
   const toggleTheme = () => {
-    const nextTheme = theme === "light" ? "dark" : "light";
-    setTheme(nextTheme);
-    localStorage.setItem("theme", nextTheme);
-    document.documentElement.setAttribute("data-theme", nextTheme);
+    const next = theme.value === "light" ? "dark" : "light";
+    theme.value = next;
+    try {
+      localStorage.setItem("theme", next);
+    } catch {
+      // ignore storage errors
+    }
+    if (typeof document !== "undefined") {
+      document.documentElement.setAttribute("data-theme", next);
+    }
   };
-
-  const label = theme === "light" ? darkLabel : lightLabel;
 
   return (
     <button
       type="button"
       onClick={toggleTheme}
-      aria-label={label}
-      title={label}
-      className="group inline-flex items-center justify-center w-9 h-9 rounded-lg border border-border-subtle bg-surface hover:border-border-strong text-ink transition-all focus-visible:outline-2 focus-visible:outline-offset-2"
+      aria-label={theme.value === "light" ? props.darkLabel : props.lightLabel}
+      title={theme.value === "light" ? props.darkLabel : props.lightLabel}
+      class="zk-icon-btn"
     >
-      {mounted ? (
-        theme === "light" ? (
-          <Moon className="w-4 h-4 transition-transform duration-300 ease-out group-hover:rotate-12 group-hover:scale-115" strokeWidth={1.75} aria-hidden="true" />
-        ) : (
-          <Sun className="w-4 h-4 transition-transform duration-300 ease-out group-hover:rotate-45 group-hover:scale-115" strokeWidth={1.75} aria-hidden="true" />
-        )
-      ) : (
-        <span className="w-4 h-4 inline-block" />
-      )}
+      <span class={theme.value === "light" ? "zk-inline-flex" : "zk-hidden"}>
+        <MoonIcon size={16} />
+      </span>
+      <span class={theme.value === "dark" ? "zk-inline-flex" : "zk-hidden"}>
+        <SunIcon size={16} />
+      </span>
     </button>
   );
 }

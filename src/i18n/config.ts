@@ -1,4 +1,4 @@
-import { Direction, Locale } from "@/types/content";
+import { Direction, Locale } from "../types/content";
 
 export const LOCALES: readonly Locale[] = ["en", "it", "ar"] as const;
 export const DEFAULT_LOCALE: Locale = "en";

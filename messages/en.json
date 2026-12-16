@@ -17,15 +17,15 @@
     "role": "Chief Innovation Officer",
     "eyebrow": "AI Innovation · Enterprise Transformation",
     "title": "Designing what comes after.",
-    "body": "Connecting artificial intelligence, strategic design, and organizational ambition to create the next generation of intelligent businesses.",
+    "body": "Bringing together AI, clear design, and business strategy to build companies that work smarter.",
     "ctaPrimary": "Explore the work",
     "ctaSecondary": "Start a conversation",
     "scrollPrompt": "Scroll to explore"
   },
   "pillars": {
     "eyebrow": "Innovation Architecture",
-    "heading": "Four pillars of intelligent transformation.",
-    "subheading": "A structured executive approach bridging frontier artificial intelligence with tangible enterprise capability and measurable governance.",
+    "heading": "Four pillars of practical AI.",
+    "subheading": "Four areas where AI moves past slides and demos into dependable daily operations.",
     "readMore": "Explore specification",
     "backToPillars": "Back to capabilities",
     "frameworkHeading": "Strategic Framework",
@@ -35,20 +35,20 @@
   "work": {
     "eyebrow": "Selected Initiatives",
     "heading": "Ideas made tangible.",
-    "subheading": "Strategic systems blueprints and illustrative architectural concepts demonstrating enterprise AI leadership.",
+    "subheading": "System blueprints and concept architectures showing how enterprise AI holds up in practice.",
     "badge": "Illustrative concept",
     "viewDetails": "View concept blueprint",
     "backToWork": "Back to all initiatives",
-    "challenge": "Strategic Challenge",
-    "approach": "Architectural Approach",
+    "challenge": "The Challenge",
+    "approach": "How It Works",
     "architecture": "Systems Architecture",
-    "targetOutcomes": "Targeted Economic Outcomes",
-    "disclaimer": "This concept is an illustrative architectural framework designed to show strategic capability and does not represent an actual delivered client engagement."
+    "targetOutcomes": "Target Outcomes",
+    "disclaimer": "This is an illustrative architecture concept built to show how these systems are designed. It is not a past client engagement."
   },
   "approach": {
     "eyebrow": "Operating Philosophy",
     "heading": "From possibility to progress.",
-    "subheading": "A disciplined, four-stage lifecycle designed to de-risk AI innovation and compound enterprise value.",
+    "subheading": "Four clear stages to test ideas early, avoid costly dead ends, and scale what actually works.",
     "inputs": "Inputs",
     "outputs": "Outputs",
     "decisionGate": "Decision Gate",
@@ -58,93 +58,93 @@
     "governanceHeading": "Governance & Risk Gate"
   },
   "insights": {
-    "eyebrow": "Perspectives & Thought Leadership",
-    "heading": "Perspectives on what is next.",
-    "subheading": "Executive essays exploring AI governance, systems reliability, and organizational readiness.",
-    "badge": "Draft perspective",
-    "readArticle": "Read perspective",
+    "eyebrow": "Perspectives",
+    "heading": "Notes on what is next.",
+    "subheading": "Short essays on taking AI to production, keeping systems reliable, and preparing teams for change.",
+    "badge": "Working draft",
+    "readArticle": "Read essay",
     "backToInsights": "Back to perspectives",
-    "keyTakeaways": "Key Strategic Takeaways",
-    "draftNotice": "This perspective is a working draft essay for discussion and executive peer review."
+    "keyTakeaways": "Key Takeaways",
+    "draftNotice": "This essay is a working draft shared for open discussion and peer review."
   },
   "about": {
     "eyebrow": "Executive Leadership",
     "heading": "Innovation as a leadership discipline.",
-    "lead": "Bridging the gap between technological potential and organizational transformation.",
-    "p1": "As Chief Innovation Officer, Jithin K focuses on operationalizing emerging artificial intelligence technologies to drive authentic business model evolution. Rather than chasing ephemeral hype cycles, the focus is on engineering governable, scalable systems that create enduring enterprise advantage.",
-    "p2": "Modern enterprise leadership requires a rare synthesis: deep architectural fluency in cognitive computing combined with the executive acumen to navigate risk, capital allocation, and cultural change. By anchoring innovation in rigorous validation and cross-functional alignment, complex technologies become dependable organizational muscle.",
+    "lead": "Closing the gap between what AI can do in a demo and what a business can actually rely on.",
+    "p1": "As Chief Innovation Officer, Jithin K focuses on turning practical AI into real business capability. Instead of chasing every new trend, the work centers on building systems that teams can trust, govern, and grow over time.",
+    "p2": "Leading AI inside an organization takes two things at once: understanding how the technology really works under the hood, and making clear calls on risk, budget, and team adoption. When innovation is backed by honest testing and clear ownership, complex tools become everyday strengths.",
     "readMore": "Read full executive profile",
     "backToHome": "Back to overview",
     "fullBioTitle": "Executive Leadership Profile",
-    "regionalScopeTitle": "Regional Advisory & Jurisdiction Expertise",
-    "regionalScopeSubtitle": "Strategic AI frameworks aligned with regulatory environments and modernization agendas across the GCC, Europe, and Asia-Pacific.",
-    "principlesHeading": "Core Leadership Principles",
+    "regionalScopeTitle": "Regional Advisory & Regulatory Focus",
+    "regionalScopeSubtitle": "Practical AI frameworks tailored to business and regulatory realities across the GCC, Europe, and Asia-Pacific.",
+    "principlesHeading": "How I Work",
     "principles": [
       {
-        "title": "Systemic over Speculative",
-        "description": "Prioritize durable architectural capability over isolated, unmaintainable prototypes."
+        "title": "Built to Last",
+        "description": "Invest in solid systems teams can maintain, not one-off prototypes that stall after a demo."
       },
       {
-        "title": "Human-Centered Supervision",
-        "description": "Design intelligent systems with explicit human oversight, clear agency, and dignity."
+        "title": "People Stay in Charge",
+        "description": "Keep human judgment, clear ownership, and simple overrides at the center of every workflow."
       },
       {
-        "title": "Measurable Value",
-        "description": "Require clear economic hypothesis and empirical validation before scaling capital."
+        "title": "Prove the Value First",
+        "description": "Test the business case with real numbers before committing major budget."
       },
       {
-        "title": "Responsible by Design",
-        "description": "Integrate data sovereignty, explainability, and algorithmic risk controls from day one."
+        "title": "Safe From Day One",
+        "description": "Build privacy, clear audit trails, and sensible guardrails into the design from the start."
       }
     ],
     "contactCard": {
       "eyebrow": "Executive Dialogue",
-      "heading": "Initiate direct dialogue.",
-      "description": "Available for board advisory, institutional AI transformation governance, and executive keynotes.",
+      "heading": "Start a direct conversation.",
+      "description": "Available for board advisory, enterprise AI governance, and executive keynotes.",
       "cta": "Connect with Jithin",
       "status": "Inquiries welcome",
       "tags": ["Board Advisory", "AI Transformation", "Keynotes"]
     }
   },
   "contact": {
-    "eyebrow": "Direct Engagement",
-    "heading": "Let's shape what's next.",
-    "subheading": "Initiating executive dialogue around AI strategy, system architecture, or institutional transformation.",
+    "eyebrow": "Direct Contact",
+    "heading": "Let's talk about what's next.",
+    "subheading": "Reach out to discuss AI strategy, system architecture, or advisory work.",
     "statusTitle": "Direct Contact Status",
     "statusMessage": "Contact details will be added after verification.",
-    "statusDetail": "Direct email and scheduling links are intentionally restricted until formal executive credentials and secure channels are approved.",
-    "connectPrompt": "Inquiries regarding advisory roles, keynote engagements, or strategic transformation initiatives may be directed once verified channels are live.",
-    "configuredEmail": "Direct Executive Email",
+    "statusDetail": "Additional scheduling links will be published once verified channels are finalized.",
+    "connectPrompt": "Reach out regarding advisory roles, speaking invitations, or enterprise AI initiatives.",
+    "configuredEmail": "Direct Email",
     "form": {
       "nameLabel": "Your Name",
       "namePlaceholder": "e.g. Elena Rossi",
-      "emailLabel": "Corporate / Work Email",
+      "emailLabel": "Work Email",
       "emailPlaceholder": "name@organization.com",
-      "subjectLabel": "Engagement Focus",
-      "subjectPlaceholder": "e.g. AI Transformation & Board Advisory",
-      "messageLabel": "Inquiry Details",
-      "messagePlaceholder": "Briefly describe your institutional context, core challenges, or strategic timeline...",
-      "submit": "Send Hi !",
-      "submitting": "Transmitting...",
-      "successTitle": "Inquiry Transmitted",
-      "successMessage": "Thank you. Your message has been routed to Jithin K (jithinkjacob@live.it). Direct inquiries receive an executive response within 24–48 business hours.",
-      "sendAnother": "Send another inquiry",
+      "subjectLabel": "Topic",
+      "subjectPlaceholder": "e.g. AI Strategy & Board Advisory",
+      "messageLabel": "Message",
+      "messagePlaceholder": "Tell me a bit about your context, what you're working on, or your timeline...",
+      "submit": "Say Hi !",
+      "submitting": "Sending...",
+      "successTitle": "Message Sent",
+      "successMessage": "Thanks for reaching out. Your note has been sent to Jithin K (jithinkjacob@live.it), and you can expect a reply within 24–48 business hours.",
+      "sendAnother": "Send another message",
       "directEmailCta": "Open Mail Client",
-      "copyEmail": "Copy Email Address",
-      "copied": "Copied to clipboard",
-      "error": "Transmission encountered an error. Please retry or contact directly via email.",
-      "securityNotice": "Direct executive channel · Encrypted in transit"
+      "copyEmail": "Copy Email",
+      "copied": "Copied",
+      "error": "Something went wrong while sending. Please try again or email directly.",
+      "securityNotice": "Direct inbox · Encrypted in transit"
     }
   },
   "footer": {
     "role": "Chief Innovation Officer",
     "copyright": "All rights reserved.",
-    "disclaimerNotice": "Illustrative portfolio concept. Not an assertion of unverified employment or outcomes.",
+    "disclaimerNotice": "Illustrative portfolio concepts. No unverified client engagements or personal credentials are claimed.",
     "backToTop": "Back to top"
   },
   "notFound": {
     "title": "Page Not Found",
-    "description": "The requested page does not exist or has been relocated.",
+    "description": "This page doesn't exist or may have moved.",
     "backHome": "Return to overview"
   }
 }

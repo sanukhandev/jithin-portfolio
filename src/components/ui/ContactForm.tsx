@@ -1,320 +1,247 @@
-"use client";
+import { signal } from "@zaakiyjs/signals";
+import type { Dictionary } from "../../i18n/dictionaries";
+import { siteConfig } from "../../content/site";
+import {
+  AlertCircleIcon,
+  ArrowUpRightIcon,
+  CheckIcon,
+  CopyIcon,
+  HandIcon,
+  MailIcon,
+  RefreshIcon,
+} from "./Icons";
 
-import React, { useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
-import { Mail, Check, Copy, ArrowUpRight, Hand, AlertCircle, RefreshCw } from "lucide-react";
-import { Dictionary } from "@/i18n/dictionaries";
-import { siteConfig } from "@/content/site";
-import { Button } from "./Button";
-
-interface ContactFormProps {
+export interface ContactFormProps {
   dict: Dictionary;
 }
 
 const TARGET_EMAIL = siteConfig.verifiedLinks.email || "jithinkjacob@live.it";
 
-export function ContactForm({ dict }: ContactFormProps) {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    subject: "",
-    message: "",
-  });
+export function ContactForm(props: ContactFormProps) {
+  const name = signal<string>("");
+  const email = signal<string>("");
+  const subject = signal<string>("");
+  const message = signal<string>("");
+  const status = signal<"idle" | "submitting" | "success" | "error">("idle");
+  const errorMessage = signal<string>("");
+  const copied = signal<boolean>(false);
 
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
-  const [errorMessage, setErrorMessage] = useState("");
-  const [copied, setCopied] = useState(false);
-
-  const t = dict.contact.form;
-  const shouldReduceMotion = useReducedMotion();
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
+  const t = props.dict.contact.form;
 
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(TARGET_EMAIL);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2200);
+      copied.value = true;
+      window.setTimeout(() => {
+        copied.value = false;
+      }, 2200);
     } catch {
-      setCopied(false);
+      copied.value = false;
     }
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setStatus("submitting");
-    setErrorMessage("");
+  const handleSubmit = async (event: Event) => {
+    event.preventDefault();
+    status.value = "submitting";
+    errorMessage.value = "";
 
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          name: name.value,
+          email: email.value,
+          subject: subject.value,
+          message: message.value,
+        }),
       });
 
-      const data = await res.json().catch(() => ({}));
+      const data = (await res.json().catch(() => ({}))) as {
+        success?: boolean;
+        error?: string;
+      };
 
       if (res.ok && data.success) {
-        setStatus("success");
+        status.value = "success";
       } else {
-        setStatus("error");
-        setErrorMessage(data.error || t.error);
+        status.value = "error";
+        errorMessage.value = data.error || t.error;
       }
-    } catch (err) {
-      console.error("Submission failed:", err);
-      setStatus("error");
-      setErrorMessage(t.error);
+    } catch {
+      status.value = "error";
+      errorMessage.value = t.error;
     }
   };
 
   const resetForm = () => {
-    setFormData({ name: "", email: "", subject: "", message: "" });
-    setStatus("idle");
-    setErrorMessage("");
+    name.value = "";
+    email.value = "";
+    subject.value = "";
+    message.value = "";
+    status.value = "idle";
+    errorMessage.value = "";
   };
 
   const directMailtoUrl = `mailto:${TARGET_EMAIL}?subject=${encodeURIComponent(
-    formData.subject || "Executive AI Transformation Inquiry"
-  )}&body=${encodeURIComponent(
-    `From: ${formData.name} (${formData.email})\n\n${formData.message}`
+    subject.value || "Executive AI Transformation Inquiry"
   )}`;
 
   return (
-    <div className="relative w-full max-w-xl mx-auto p-5 sm:p-7 rounded-2xl glass-card-spatial bg-surface-raised/95 border border-border-subtle shadow-xl backdrop-blur-md">
-      {status === "success" ? (
-        /* Executive Success State - Compact */
-        <div className="flex flex-col items-center text-center py-5 sm:py-6" role="status" aria-live="polite">
-          <div className="w-12 h-12 rounded-full bg-surface border border-border-subtle flex items-center justify-center text-ink mb-4">
-            <Check className="w-6 h-6" strokeWidth={2} aria-hidden="true" />
-          </div>
-
-          <h3 className="text-xl sm:text-2xl font-serif text-ink mb-2">
-            {t.successTitle}
-          </h3>
-
-          <p className="text-xs sm:text-sm text-ink-muted font-sans leading-relaxed max-w-md mb-6">
-            {t.successMessage}
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-3 w-full">
-            <Button
-              href={`mailto:${TARGET_EMAIL}`}
-              variant="primary"
-              size="sm"
-              icon={<ArrowUpRight className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />}
-            >
-              {TARGET_EMAIL}
-            </Button>
-
-            <button
-              type="button"
-              onClick={handleCopyEmail}
-              className="group inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-border-subtle bg-surface text-xs font-medium text-ink hover:bg-surface-panel transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
-            >
-              {copied ? (
-                <>
-                  <Check className="w-3.5 h-3.5 text-ink" strokeWidth={2} aria-hidden="true" />
-                  <span>{t.copied}</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="w-3.5 h-3.5 text-ink-muted transition-transform duration-200 group-hover:scale-115" strokeWidth={1.75} aria-hidden="true" />
-                  <span>{t.copyEmail}</span>
-                </>
-              )}
-            </button>
-
-            <button
-              type="button"
-              onClick={resetForm}
-              className="group inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-transparent text-xs font-medium text-ink-muted hover:text-ink transition-colors"
-            >
-              <RefreshCw className="w-3.5 h-3.5 transition-transform duration-300 ease-out group-hover:rotate-180" strokeWidth={1.75} aria-hidden="true" />
-              <span>{t.sendAnother}</span>
-            </button>
-          </div>
+    <div class="zk-contact-card glass-card-spatial">
+      <div
+        class={status.value === "success" ? "zk-contact-success" : "zk-hidden"}
+        role="status"
+        aria-live="polite"
+      >
+        <div class="zk-success-icon">
+          <CheckIcon size={24} />
         </div>
-      ) : (
-        /* Sleek Concise Contact Form */
-        <form onSubmit={handleSubmit} className="space-y-3.5">
-          {/* Header Bar: Email + 1-Click Copy in Single Sleek Line */}
-          <div className="flex items-center justify-between pb-3 border-b border-border-subtle/70 gap-2">
-            <div className="flex items-center gap-2 text-xs">
-              <Mail className="w-4 h-4 text-ink shrink-0" strokeWidth={1.75} aria-hidden="true" />
-              <span className="font-mono text-ink-muted/80 hidden sm:inline">{dict.contact.configuredEmail}:</span>
-              <span className="font-mono font-medium text-ink">{TARGET_EMAIL}</span>
-            </div>
+        <h3 class="zk-success-title">{t.successTitle}</h3>
+        <p class="zk-success-msg">{t.successMessage}</p>
+        <div class="zk-success-actions">
+          <a href="mailto:jithinkjacob@live.it" class="zk-btn zk-btn-primary zk-btn-sm glass-button-spatial">
+            <span>{TARGET_EMAIL}</span>
+            <ArrowUpRightIcon size={14} />
+          </a>
+          <button type="button" onClick={handleCopyEmail} class="zk-copy-pill">
+            <CopyIcon size={14} />
+            <span>{copied.value ? t.copied : t.copyEmail}</span>
+          </button>
+          <button type="button" onClick={resetForm} class="zk-ghost-btn">
+            <RefreshIcon size={14} />
+            <span>{t.sendAnother}</span>
+          </button>
+        </div>
+      </div>
 
-            <button
-              type="button"
-              onClick={handleCopyEmail}
-              className="group inline-flex items-center gap-1.5 text-xs font-mono text-ink-muted hover:text-ink transition-colors px-2 py-1 rounded hover:bg-surface"
-              aria-label={t.copyEmail}
-            >
-              {copied ? (
-                <>
-                  <Check className="w-3.5 h-3.5 text-ink" strokeWidth={2} aria-hidden="true" />
-                  <span className="text-ink font-semibold">{t.copied}</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="w-3.5 h-3.5 transition-transform duration-200 group-hover:scale-115" strokeWidth={1.75} aria-hidden="true" />
-                  <span className="hover:underline underline-offset-2">{t.copyEmail}</span>
-                </>
-              )}
-            </button>
+      <form
+        onSubmit={handleSubmit}
+        class={status.value === "success" ? "zk-hidden" : "zk-form"}
+      >
+        <div class="zk-form-topbar">
+          <div class="zk-form-email-row">
+            <MailIcon size={15} />
+            <span class="zk-mono-muted zk-desktop-inline">
+              {props.dict.contact.configuredEmail}:
+            </span>
+            <span class="zk-mono-strong">{TARGET_EMAIL}</span>
           </div>
+          <button
+            type="button"
+            onClick={handleCopyEmail}
+            class="zk-copy-inline"
+            aria-label={t.copyEmail}
+          >
+            <CopyIcon size={14} />
+            <span>{copied.value ? t.copied : t.copyEmail}</span>
+          </button>
+        </div>
 
-          {/* Form Inputs Grid: 2 Columns for Name & Email */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {/* Name */}
-            <div>
-              <label
-                htmlFor="contact-name"
-                className="block text-[11px] font-mono uppercase tracking-wider text-ink-muted mb-1 font-medium"
-              >
-                {t.nameLabel} <span className="text-ink">*</span>
-              </label>
-              <input
-                id="contact-name"
-                name="name"
-                type="text"
-                required
-                value={formData.name}
-                onChange={handleChange}
-                placeholder={t.namePlaceholder}
-                className="w-full px-3.5 py-2.5 rounded-lg bg-surface/90 border border-border-subtle focus:border-ink text-xs sm:text-sm text-ink placeholder:text-ink-muted/50 focus:outline-none transition-colors duration-200"
-              />
-            </div>
-
-            {/* Email */}
-            <div>
-              <label
-                htmlFor="contact-email"
-                className="block text-[11px] font-mono uppercase tracking-wider text-ink-muted mb-1 font-medium"
-              >
-                {t.emailLabel} <span className="text-ink">*</span>
-              </label>
-              <input
-                id="contact-email"
-                name="email"
-                type="email"
-                required
-                value={formData.email}
-                onChange={handleChange}
-                placeholder={t.emailPlaceholder}
-                className="w-full px-3.5 py-2.5 rounded-lg bg-surface/90 border border-border-subtle focus:border-ink text-xs sm:text-sm text-ink placeholder:text-ink-muted/50 focus:outline-none transition-colors duration-200"
-              />
-            </div>
-          </div>
-
-          {/* Subject / Engagement Focus */}
+        <div class="zk-form-grid-2">
           <div>
-            <label
-              htmlFor="contact-subject"
-              className="block text-[11px] font-mono uppercase tracking-wider text-ink-muted mb-1 font-medium"
-            >
-              {t.subjectLabel}
+            <label htmlFor="contact-name" class="zk-label">
+              {t.nameLabel} <span>*</span>
             </label>
             <input
-              id="contact-subject"
-              name="subject"
+              id="contact-name"
+              name="name"
               type="text"
-              value={formData.subject}
-              onChange={handleChange}
-              placeholder={t.subjectPlaceholder}
-              className="w-full px-3.5 py-2.5 rounded-lg bg-surface/90 border border-border-subtle focus:border-ink text-xs sm:text-sm text-ink placeholder:text-ink-muted/50 focus:outline-none transition-colors duration-200"
-            />
-          </div>
-
-          {/* Message Details (Compact 3 rows) */}
-          <div>
-            <label
-              htmlFor="contact-message"
-              className="block text-[11px] font-mono uppercase tracking-wider text-ink-muted mb-1 font-medium"
-            >
-              {t.messageLabel} <span className="text-ink">*</span>
-            </label>
-            <textarea
-              id="contact-message"
-              name="message"
               required
-              rows={3}
-              value={formData.message}
-              onChange={handleChange}
-              placeholder={t.messagePlaceholder}
-              className="w-full px-3.5 py-2.5 rounded-lg bg-surface/90 border border-border-subtle focus:border-ink text-xs sm:text-sm text-ink placeholder:text-ink-muted/50 focus:outline-none transition-colors duration-200 resize-none"
+              value={name.value}
+              onInput={(e: Event) => {
+                name.value = (e.target as HTMLInputElement).value;
+              }}
+              placeholder={t.namePlaceholder}
+              class="zk-input"
             />
           </div>
 
-          {/* Error Banner */}
-          {status === "error" && (
-            <div
-              className="p-3.5 rounded-xl bg-surface border border-border-strong flex items-start gap-2.5 text-xs"
-              role="alert"
-            >
-              <AlertCircle className="w-4 h-4 text-ink shrink-0 mt-0.5" strokeWidth={1.75} aria-hidden="true" />
-              <div className="flex-1">
-                <p className="text-ink font-medium leading-relaxed mb-1.5">
-                  {errorMessage}
-                </p>
-                <a
-                  href={directMailtoUrl}
-                  className="group inline-flex items-center gap-1 font-mono text-ink underline underline-offset-4 font-semibold hover:opacity-80"
-                >
-                  <span>{t.directEmailCta}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={2} aria-hidden="true" />
-                </a>
-              </div>
-            </div>
-          )}
-
-          {/* Action Footer */}
-          <div className="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-border-subtle/70">
-            <span className="text-[11px] font-mono text-ink-muted/80 order-2 sm:order-1">
-              {t.securityNotice}
-            </span>
-
-            <div className="order-1 sm:order-2 flex items-center gap-3">
-              <Button
-                type="submit"
-                variant="primary"
-                size="md"
-                disabled={status === "submitting"}
-                icon={
-                  status === "submitting" ? (
-                    <RefreshCw className="w-4 h-4 animate-spin" strokeWidth={2} aria-hidden="true" />
-                  ) : (
-                    <motion.span
-                      className="inline-flex origin-bottom-right rtl:origin-bottom-left"
-                      animate={
-                        shouldReduceMotion
-                          ? {}
-                          : {
-                              rotate: [0, 16, -6, 14, -2, 0],
-                            }
-                      }
-                      transition={{
-                        duration: 1.8,
-                        repeat: Infinity,
-                        repeatDelay: 2.4,
-                        ease: "easeInOut",
-                      }}
-                    >
-                      <Hand className="w-4 h-4 text-white transition-transform duration-200 group-hover:scale-115" strokeWidth={2} aria-hidden="true" />
-                    </motion.span>
-                  )
-                }
-              >
-                {status === "submitting" ? t.submitting : t.submit}
-              </Button>
-            </div>
+          <div>
+            <label htmlFor="contact-email" class="zk-label">
+              {t.emailLabel} <span>*</span>
+            </label>
+            <input
+              id="contact-email"
+              name="email"
+              type="email"
+              required
+              value={email.value}
+              onInput={(e: Event) => {
+                email.value = (e.target as HTMLInputElement).value;
+              }}
+              placeholder={t.emailPlaceholder}
+              class="zk-input"
+            />
           </div>
-        </form>
-      )}
+        </div>
+
+        <div>
+          <label htmlFor="contact-subject" class="zk-label">
+            {t.subjectLabel}
+          </label>
+          <input
+            id="contact-subject"
+            name="subject"
+            type="text"
+            value={subject.value}
+            onInput={(e: Event) => {
+              subject.value = (e.target as HTMLInputElement).value;
+            }}
+            placeholder={t.subjectPlaceholder}
+            class="zk-input"
+          />
+        </div>
+
+        <div>
+          <label htmlFor="contact-message" class="zk-label">
+            {t.messageLabel} <span>*</span>
+          </label>
+          <textarea
+            id="contact-message"
+            name="message"
+            required
+            rows={3}
+            value={message.value}
+            onInput={(e: Event) => {
+              message.value = (e.target as HTMLTextAreaElement).value;
+            }}
+            placeholder={t.messagePlaceholder}
+            class="zk-input zk-textarea"
+          />
+        </div>
+
+        <div
+          class={status.value === "error" ? "zk-error-banner" : "zk-hidden"}
+          role="alert"
+        >
+          <AlertCircleIcon size={16} />
+          <div>
+            <p class="zk-error-text">{errorMessage.value}</p>
+            <a href="mailto:jithinkjacob@live.it" class="zk-error-link">
+              <span>{t.directEmailCta}</span>
+              <ArrowUpRightIcon size={14} />
+            </a>
+          </div>
+        </div>
+
+        <div class="zk-form-footer">
+          <span class="zk-form-notice">{t.securityNotice}</span>
+          <button
+            type="submit"
+            disabled={status.value === "submitting"}
+            class="zk-btn zk-btn-primary zk-btn-md glass-button-spatial"
+          >
+            <span>{status.value === "submitting" ? t.submitting : t.submit}</span>
+            <span class={status.value === "submitting" ? "zk-inline-flex zk-spin" : "zk-hidden"}>
+              <RefreshIcon size={16} />
+            </span>
+            <span class={status.value === "submitting" ? "zk-hidden" : "zk-inline-flex zk-hand-wave"}>
+              <HandIcon size={16} />
+            </span>
+          </button>
+        </div>
+      </form>
     </div>
   );
 }

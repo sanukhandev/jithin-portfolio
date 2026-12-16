@@ -1,84 +1,63 @@
-import React from "react";
-import Link from "next/link";
-import { ArrowUpRight, ArrowDown, MessageSquare } from "lucide-react";
-import { Locale } from "@/types/content";
-import { Dictionary } from "@/i18n/dictionaries";
-import { siteConfig } from "@/content/site";
-import { Container } from "../ui/Container";
-import { Button } from "../ui/Button";
+import type { Locale } from "../../types/content";
+import type { Dictionary } from "../../i18n/dictionaries";
+import { siteConfig } from "../../content/site";
+import { bindSafeHref, handleClientLinkClick } from "../../lib/router";
 import { DotAiMatrix } from "../ui/DotAiMatrix";
-import { MotionWrapper } from "../ui/MotionWrapper";
+import { ArrowDownIcon, ArrowUpRightIcon, MessageSquareIcon } from "../ui/Icons";
 
-interface HeroProps {
+export interface HeroProps {
   locale: Locale;
   dict: Dictionary;
 }
 
-export function Hero({ locale, dict }: HeroProps) {
+export function Hero(props: HeroProps) {
   return (
-    <section
-      className="relative pt-20 pb-0 sm:pt-32 sm:pb-2 lg:pt-40 lg:pb-4 overflow-hidden"
-      aria-labelledby="hero-title"
-    >
-      <Container>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-8 items-center">
-          {/* Main Hero Narrative */}
-          <div className="lg:col-span-7 flex flex-col items-start z-10">
-            <MotionWrapper delay={0.1}>
-              <h1
-                id="hero-title"
-                className="text-4xl sm:text-6xl lg:text-7xl font-serif text-ink font-normal tracking-tight leading-[1.08] mb-6 sm:mb-8"
+    <section class="zk-hero" aria-labelledby="hero-title">
+      <div class="zk-container">
+        <div class="zk-hero-grid">
+          <div class="zk-hero-copy">
+            <h1 id="hero-title" class="zk-hero-title">
+              {props.dict.hero.title}
+            </h1>
+            <p class="zk-hero-body">{props.dict.hero.body}</p>
+
+            <div class="zk-hero-actions">
+              <a
+                href="#work"
+                ref={bindSafeHref(`/${props.locale}#work`)}
+                onClick={(e: MouseEvent) => handleClientLinkClick(e, `/${props.locale}#work`)}
+                class="zk-btn zk-btn-secondary zk-btn-lg glass-button-spatial"
               >
-                {dict.hero.title}
-              </h1>
-            </MotionWrapper>
-
-            <MotionWrapper delay={0.2}>
-              <p className="text-lg sm:text-xl lg:text-2xl text-ink-muted font-sans font-normal leading-relaxed max-w-2xl mb-6 sm:mb-10">
-                {dict.hero.body}
-              </p>
-            </MotionWrapper>
-
-            <MotionWrapper delay={0.3}>
-              <div className="flex flex-wrap items-center gap-4">
-                <Button
-                  href={`/${locale}#work`}
-                  variant="secondary"
-                  size="lg"
-                  icon={<ArrowUpRight className="w-4 h-4" strokeWidth={2} aria-hidden="true" />}
-                >
-                  {dict.hero.ctaPrimary}
-                </Button>
-                <Link
-                  href={`/${locale}#contact`}
-                  className="group inline-flex items-center gap-2.5 text-sm sm:text-base font-medium text-ink underline underline-offset-8 decoration-border-strong hover:decoration-ink hover:opacity-85 transition-all duration-200 px-2 py-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 rounded"
-                >
-                  <span>{dict.hero.ctaSecondary}</span>
-                  <MessageSquare className="w-4 h-4 text-ink shrink-0 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.75} aria-hidden="true" />
-                </Link>
-              </div>
-            </MotionWrapper>
+                <span>{props.dict.hero.ctaPrimary}</span>
+                <ArrowUpRightIcon size={16} />
+              </a>
+              <a
+                href="#contact"
+                ref={bindSafeHref(`/${props.locale}#contact`)}
+                onClick={(e: MouseEvent) => handleClientLinkClick(e, `/${props.locale}#contact`)}
+                class="zk-link-cta"
+              >
+                <span>{props.dict.hero.ctaSecondary}</span>
+                <MessageSquareIcon size={16} />
+              </a>
+            </div>
           </div>
 
-          {/* Dot-Based AI Featured Animation (Framer Motion) */}
-          <div className="lg:col-span-5 flex justify-center lg:justify-end">
-            <MotionWrapper delay={0.25} direction="none" className="w-full">
-              <DotAiMatrix />
-            </MotionWrapper>
+          <div class="zk-hero-visual">
+            <DotAiMatrix />
           </div>
         </div>
 
-        {/* Scroll indicator prompt */}
-        <div className="mt-4 sm:mt-10 lg:mt-14 pt-4 sm:pt-6 pb-4 sm:pb-5 border-t border-border-subtle/50 flex items-center justify-between text-xs font-mono text-ink-muted">
-          <div className="flex items-center gap-2">
-            <ArrowDown className="w-3.5 h-3.5 animate-bounce" strokeWidth={1.5} aria-hidden="true" />
-            <span>{dict.hero.scrollPrompt}</span>
+        <div class="zk-hero-meta-bar">
+          <div class="zk-scroll-prompt">
+            <span class="zk-bounce">
+              <ArrowDownIcon size={14} />
+            </span>
+            <span>{props.dict.hero.scrollPrompt}</span>
           </div>
-          <span className="hidden sm:inline-block uppercase tracking-widest text-ink-muted/80">
-            {siteConfig.company.presence}
-          </span>
+          <span class="zk-presence-label">{siteConfig.company.presence}</span>
         </div>
-      </Container>
+      </div>
     </section>
   );
 }

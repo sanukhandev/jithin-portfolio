@@ -1,83 +1,71 @@
-import React from "react";
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { Locale } from "@/types/content";
-import { Dictionary } from "@/i18n/dictionaries";
-import { insights } from "@/content/insights";
-import { Container } from "../ui/Container";
-import { SectionHeader } from "../ui/SectionHeader";
-import { Badge } from "../ui/Badge";
-import { MotionWrapper } from "../ui/MotionWrapper";
+import type { Locale } from "../../types/content";
+import type { Dictionary } from "../../i18n/dictionaries";
+import { insights } from "../../content/insights";
+import { bindSafeHref, handleClientLinkClick } from "../../lib/router";
+import { ArrowUpRightIcon } from "../ui/Icons";
 
-interface InsightsProps {
+export interface InsightsProps {
   locale: Locale;
   dict: Dictionary;
 }
 
-export function Insights({ locale, dict }: InsightsProps) {
+export function Insights(props: InsightsProps) {
   return (
-    <section id="insights" className="py-14 sm:py-24 lg:py-32 border-b border-border-subtle bg-surface-raised">
-      <Container>
-        <SectionHeader
-          eyebrow={dict.insights.eyebrow}
-          heading={dict.insights.heading}
-          subheading={dict.insights.subheading}
-        />
+    <section id="insights" class="zk-section zk-section-raised zk-section-cv">
+      <div class="zk-container">
+        <div class="zk-section-header" data-reveal="true">
+          <span class="zk-eyebrow">{props.dict.insights.eyebrow}</span>
+          <h2 class="zk-section-title">{props.dict.insights.heading}</h2>
+          <p class="zk-section-sub">{props.dict.insights.subheading}</p>
+        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
-          {insights.map((article, idx) => (
-            <MotionWrapper key={article.id} delay={0.1 * idx}>
-              <article className="h-full flex flex-col p-6 sm:p-8 rounded-xl glass-card-spatial bg-surface/90">
-                {/* Meta info & Badge */}
-                <div className="flex items-center justify-between mb-6">
-                  <Badge variant="subtle">{dict.insights.badge}</Badge>
-                  <span className="text-xs font-mono text-ink-muted">
-                    {article.readTime[locale]}
-                  </span>
-                </div>
+        <div class="zk-grid-3">
+          {insights.map((article) => (
+            <article key={article.id} class="zk-card glass-card-spatial" data-reveal="true">
+              <div class="zk-insight-meta">
+                <span class="zk-badge glass-badge-spatial">
+                  <span class="zk-badge-dot" aria-hidden="true" />
+                  <span>{props.dict.insights.badge}</span>
+                </span>
+                <span class="zk-mono-muted">{article.readTime[props.locale]}</span>
+              </div>
 
-                {/* Title */}
-                <h3 className="text-xl sm:text-2xl font-serif text-ink mb-4 leading-snug">
-                  <Link
-                    href={`/${locale}/insights/${article.slug}`}
-                    className="hover:opacity-80 transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 rounded"
-                  >
-                    {article.title[locale]}
-                  </Link>
-                </h3>
+              <h3 class="zk-insight-title">
+                <a
+                  href="/"
+                  ref={bindSafeHref(`/${props.locale}/insights/${article.slug}`)}
+                  onClick={(e: MouseEvent) =>
+                    handleClientLinkClick(e, `/${props.locale}/insights/${article.slug}`)
+                  }
+                  class="zk-title-link"
+                >
+                  {article.title[props.locale]}
+                </a>
+              </h3>
 
-                {/* Excerpt */}
-                <p className="text-sm text-ink-muted leading-relaxed mb-6 flex-1">
-                  {article.excerpt[locale]}
-                </p>
+              <p class="zk-card-body">{article.excerpt[props.locale]}</p>
 
-                {/* Topics & Read Action */}
-                <div className="pt-6 border-t border-border-subtle flex items-center justify-between">
-                  <div className="flex flex-wrap gap-1.5">
-                    {article.topics[locale].slice(0, 2).map((topic, tIdx) => (
-                      <span
-                        key={tIdx}
-                        className="text-[10px] font-mono uppercase tracking-wider text-ink-muted/80"
-                      >
-                        {topic}
-                        {tIdx < 1 ? " ·" : ""}
-                      </span>
-                    ))}
-                  </div>
-                  <Link
-                    href={`/${locale}/insights/${article.slug}`}
-                    className="inline-flex items-center gap-1 text-xs font-mono font-medium text-ink hover:opacity-75 transition-opacity"
-                    aria-label={`${dict.insights.readArticle}: ${article.title[locale]}`}
-                  >
-                    <span>{dict.insights.readArticle}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
-                  </Link>
-                </div>
-              </article>
-            </MotionWrapper>
+              <div class="zk-insight-footer">
+                <span class="zk-insight-topics">
+                  {article.topics[props.locale].slice(0, 2).join(" · ")}
+                </span>
+                <a
+                  href="/"
+                  ref={bindSafeHref(`/${props.locale}/insights/${article.slug}`)}
+                  onClick={(e: MouseEvent) =>
+                    handleClientLinkClick(e, `/${props.locale}/insights/${article.slug}`)
+                  }
+                  class="zk-inline-link"
+                  aria-label={`${props.dict.insights.readArticle}: ${article.title[props.locale]}`}
+                >
+                  <span>{props.dict.insights.readArticle}</span>
+                  <ArrowUpRightIcon size={14} />
+                </a>
+              </div>
+            </article>
           ))}
         </div>
-      </Container>
+      </div>
     </section>
   );
 }
