@@ -271,7 +271,6 @@ export function navigateTo(href: string, options?: { replace?: boolean }): void 
   }
 
   currentPathSignal.value = targetPath;
-  syncHeadForPath(targetPath);
 
   if (hashPart) {
     requestAnimationFrame(() => {

@@ -1,3 +1,4 @@
+import assert from "node:assert/strict";
 import { chromium } from "@playwright/test";
 import { spawn } from "child_process";
 import fs from "fs";
@@ -16,7 +17,7 @@ const VIEWPORTS = [
 
 const LOCALES = ["en", "it", "ar"];
 
-const SCREENSHOTS_DIR = path.resolve("./reports/screenshots");
+const SCREENSHOTS_DIR = path.resolve(process.env.PLAYWRIGHT_SCREENSHOTS_DIR || "./reports/screenshots");
 if (!fs.existsSync(SCREENSHOTS_DIR)) {
   fs.mkdirSync(SCREENSHOTS_DIR, { recursive: true });
 }
@@ -45,7 +46,11 @@ async function runBrowserTests() {
   await waitForServer(BASE_URL);
   console.log("Server ready. Launching headless Chromium browser...");
 
-  const browser = await chromium.launch({ headless: true });
+  const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE;
+  const browser = await chromium.launch({
+    headless: true,
+    ...(executablePath ? { executablePath, args: ["--disable-gpu", "--no-zygote"] } : {}),
+  });
   const context = await browser.newContext();
   const page = await context.newPage();
 
@@ -147,6 +152,52 @@ async function runBrowserTests() {
     await page.screenshot({
       path: path.join(SCREENSHOTS_DIR, "en-dark-theme.png"),
     });
+
+    // The cold homepage must not request the deferred detail view.
+    const routeContext = await browser.newContext({ reducedMotion: "reduce" });
+    try {
+      const routePage = await routeContext.newPage();
+      const errors = [];
+      routePage.on("pageerror", (error) => errors.push(error.message));
+      const detailChunk = /\/assets\/DetailViews-[^/]+\.js$/;
+      const detailRequests = [];
+      routePage.on("request", (request) => {
+        if (detailChunk.test(request.url())) detailRequests.push(request.url());
+      });
+      await routePage.goto(`${BASE_URL}/en`, { waitUntil: "networkidle" });
+      assert.equal(detailRequests.length, 0);
+
+      // Delay the first detail view and race it against browser Back.
+      let releaseChunk;
+      const chunkGate = new Promise((resolve) => { releaseChunk = resolve; });
+      await routePage.route(detailChunk, async (route) => {
+        await chunkGate;
+        await route.continue();
+      });
+      const workHref = "/en/work/ai-opportunity-radar";
+      const homeTitle = await routePage.title();
+      const requestedChunk = routePage.waitForRequest(detailChunk, { timeout: 4000 });
+      await routePage.locator(`a[href="${workHref}"]`).first().evaluate((link) => link.click());
+      await requestedChunk;
+      assert.equal(await routePage.title(), homeTitle);
+      assert.equal(await routePage.locator("main h1").count(), 1);
+      await routePage.goBack();
+      releaseChunk();
+      await routePage.waitForLoadState("networkidle");
+      assert.equal(new URL(routePage.url()).pathname, "/en");
+      assert.equal(await routePage.title(), homeTitle);
+      assert.equal(await routePage.locator("main h1").count(), 1);
+      assert.equal(await routePage.locator("main article.zk-detail-page").count(), 0);
+
+      await routePage.locator(`a[href="${workHref}"]`).first().evaluate((link) => link.click());
+      await routePage.locator("main article.zk-detail-page h1").waitFor();
+      assert.match(await routePage.title(), /AI Opportunity Radar/);
+      assert.ok((await routePage.locator('link[rel="canonical"]').getAttribute("href")).endsWith(workHref));
+      assert.deepEqual(errors, []);
+      console.log("[Lazy detail]: cold home, deferred transition, Back race, title and canonical passed");
+    } finally {
+      await routeContext.close();
+    }
 
     console.log("\n--- BROWSER SMOKE TEST RESULTS ---");
     console.log(JSON.stringify(results, null, 2));

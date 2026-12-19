@@ -34,6 +34,7 @@ export default defineConfig({
     minify: "esbuild",
     cssMinify: "esbuild",
     sourcemap: false,
+    manifest: true,
     modulePreload: {
       polyfill: false,
     },

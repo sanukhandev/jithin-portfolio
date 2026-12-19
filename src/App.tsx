@@ -1,6 +1,5 @@
-import { onMount } from "@zaakiyjs/core";
 import { getDictionarySync } from "./i18n/dictionaries";
-import { currentPathSignal, parseRoute, syncHeadForPath } from "./lib/router";
+import type { RouteKind } from "./lib/router";
 import { registerViewportReveals } from "./motion/reveal";
 import { SkipLink } from "./components/layout/SkipLink";
 import { Header } from "./components/layout/Header";
@@ -12,17 +11,14 @@ import { Approach } from "./components/sections/Approach";
 import { Insights } from "./components/sections/Insights";
 import { About } from "./components/sections/About";
 import { Contact } from "./components/sections/Contact";
-import {
-  AboutDetailView,
-  ApproachDetailView,
-  InsightDetailView,
-  NotFoundView,
-  PillarDetailView,
-  WorkDetailView,
-} from "./views/DetailViews";
+export type DetailViewsModule = typeof import("./views/DetailViews");
 
-export function RouteContent() {
-  const route = parseRoute(currentPathSignal.value);
+interface RouteViewProps {
+  route: RouteKind;
+  detailViews?: DetailViewsModule;
+}
+
+function RouteContent({ route, detailViews }: RouteViewProps) {
   const dict = getDictionarySync(route.locale);
 
   if (route.kind === "home") {
@@ -38,6 +34,12 @@ export function RouteContent() {
       </div>
     );
   }
+
+  if (!detailViews) throw new Error("Missing detail route views");
+  const {
+    AboutDetailView, ApproachDetailView, InsightDetailView,
+    NotFoundView, PillarDetailView, WorkDetailView,
+  } = detailViews;
 
   if (route.kind === "about") {
     return <AboutDetailView locale={route.locale} dict={dict} />;
@@ -62,31 +64,17 @@ export function RouteContent() {
   return <NotFoundView locale={route.locale} dict={dict} />;
 }
 
-export function AppShell() {
-  const route = parseRoute(currentPathSignal.value);
+export function AppShell({ route, detailViews }: RouteViewProps) {
   const dict = getDictionarySync(route.locale);
 
   registerViewportReveals();
-
-  onMount(() => {
-    syncHeadForPath(currentPathSignal.value);
-    const onPopState = () => {
-      const next = window.location.pathname || "/en";
-      currentPathSignal.value = next;
-      syncHeadForPath(next);
-    };
-    window.addEventListener("popstate", onPopState);
-    return () => {
-      window.removeEventListener("popstate", onPopState);
-    };
-  });
 
   return (
     <div class="zk-app-shell">
       <SkipLink label={dict.nav.skipLink} />
       <Header locale={route.locale} dict={dict} />
       <main id="main-content" class="zk-main" tabIndex={-1}>
-        <RouteContent />
+        <RouteContent route={route} detailViews={detailViews} />
       </main>
       <Footer locale={route.locale} dict={dict} />
     </div>
