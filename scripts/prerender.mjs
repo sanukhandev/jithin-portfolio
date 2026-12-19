@@ -7,20 +7,12 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
 const distDir = path.join(rootDir, "dist");
 
-// Dynamic tsx runner wrapper: invoke scripts/prerender-worker.ts via tsx
+// Register the TypeScript loader directly; no CLI subprocess IPC or shell needed.
 import { execFileSync } from "node:child_process";
 
-const tsxBin = path.join(
-  rootDir,
-  "node_modules",
-  ".bin",
-  process.platform === "win32" ? "tsx.cmd" : "tsx"
-);
-
-execFileSync(tsxBin, [path.join(__dirname, "prerender-worker.ts")], {
+execFileSync(process.execPath, ["--import", "tsx", path.join(__dirname, "prerender-worker.ts")], {
   cwd: rootDir,
   stdio: "inherit",
-  shell: process.platform === "win32",
 });
 
 // Pre-compress all static text/code assets with Brotli (level 11) and Gzip (level 9)
